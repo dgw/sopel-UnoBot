@@ -1,6 +1,10 @@
-"""
+"""sopel-UnoBot
+
+Play UNO on IRC with the help of your Sopel bot!
+
 This file is covered under the project license, located in LICENSE.md
 """
+from __future__ import annotations
 
 from datetime import datetime, timedelta
 import json
