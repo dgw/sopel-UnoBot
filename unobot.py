@@ -2,20 +2,15 @@
 This file is covered under the project license, located in LICENSE.md
 """
 
-import sopel.module as module
-import sopel.tools as tools
-from sopel.formatting import colors, CONTROL_BOLD, CONTROL_COLOR, CONTROL_NORMAL
+from datetime import datetime, timedelta
 import json
 import os
 import random
-import sys
 import threading
-from datetime import datetime, timedelta
 
-# niceties for Python 2 / 3 compatibility
-if sys.version_info.major < 3:
-    range = xrange
-    str = unicode
+from sopel import plugin, tools
+from sopel.formatting import colors, CONTROL_BOLD, CONTROL_COLOR, CONTROL_NORMAL
+
 
 HAND_SIZE = 7
 MINIMUM_HAND_FOR_JOIN = 5
@@ -876,10 +871,10 @@ def shutdown(bot):
     del bot.memory['UnoBot']
 
 
-@module.commands('uno')
-@module.example(".uno")
-@module.priority('high')
-@module.require_chanmsg
+@plugin.commands('uno')
+@plugin.example(".uno")
+@plugin.priority('high')
+@plugin.require_chanmsg
 def unostart(bot, trigger):
     """
     Start UNO in the current channel.
@@ -887,10 +882,10 @@ def unostart(bot, trigger):
     bot.memory['UnoBot'].start(bot, trigger)
 
 
-@module.commands('unostop')
-@module.example(".unostop")
-@module.priority('high')
-@module.require_chanmsg
+@plugin.commands('unostop')
+@plugin.example(".unostop")
+@plugin.priority('high')
+@plugin.require_chanmsg
 def unostop(bot, trigger):
     """
     Stops an UNO game in progress.
@@ -898,67 +893,67 @@ def unostop(bot, trigger):
     bot.memory['UnoBot'].stop(bot, trigger)
 
 
-@module.rule('^join$')
-@module.priority('high')
-@module.require_chanmsg
+@plugin.rule('^join$')
+@plugin.priority('high')
+@plugin.require_chanmsg
 def unojoin(bot, trigger):
     bot.memory['UnoBot'].join(bot, trigger)
 
 
-@module.rule('^quit$')
-@module.priority('high')
-@module.require_chanmsg
+@plugin.rule('^quit$')
+@plugin.priority('high')
+@plugin.require_chanmsg
 def unoquit(bot, trigger):
     bot.memory['UnoBot'].quit(bot, trigger)
 
 
-@module.commands('unokick')
-@module.priority('high')
-@module.require_chanmsg
+@plugin.commands('unokick')
+@plugin.priority('high')
+@plugin.require_chanmsg
 def unokick(bot, trigger):
     bot.memory['UnoBot'].kick(bot, trigger)
 
 
-@module.commands('deal')
-@module.priority('medium')
-@module.require_chanmsg
+@plugin.commands('deal')
+@plugin.priority('medium')
+@plugin.require_chanmsg
 def unodeal(bot, trigger):
     bot.memory['UnoBot'].deal(bot, trigger)
 
 
-@module.commands('play')
-@module.priority('medium')
-@module.require_chanmsg
+@plugin.commands('play')
+@plugin.priority('medium')
+@plugin.require_chanmsg
 def unoplay(bot, trigger):
     bot.memory['UnoBot'].play(bot, trigger)
 
 
-@module.commands('draw')
-@module.priority('medium')
-@module.require_chanmsg
+@plugin.commands('draw')
+@plugin.priority('medium')
+@plugin.require_chanmsg
 def unodraw(bot, trigger):
     bot.memory['UnoBot'].draw(bot, trigger)
 
 
-@module.commands('pass')
-@module.priority('medium')
-@module.require_chanmsg
+@plugin.commands('pass')
+@plugin.priority('medium')
+@plugin.require_chanmsg
 def unopass(bot, trigger):
     bot.memory['UnoBot'].pass_(bot, trigger)
 
 
-@module.commands('fuck')
-@module.rule('fuck')
-@module.priority('medium')
-@module.require_chanmsg
+@plugin.commands('fuck')
+@plugin.rule('fuck')
+@plugin.priority('medium')
+@plugin.require_chanmsg
 def fml(bot, trigger):
     bot.memory['UnoBot'].fml(bot, trigger)
 
 
-@module.commands('cards')
-@module.example(".cards")
-@module.priority('medium')
-@module.require_chanmsg
+@plugin.commands('cards')
+@plugin.example(".cards")
+@plugin.priority('medium')
+@plugin.require_chanmsg
 def unocards(bot, trigger):
     """
     Retrieve your current UNO hand for the current channel's game.
@@ -966,10 +961,10 @@ def unocards(bot, trigger):
     bot.memory['UnoBot'].send_cards(bot, trigger)
 
 
-@module.commands('counts')
-@module.example(".counts")
-@module.priority('medium')
-@module.require_chanmsg
+@plugin.commands('counts')
+@plugin.example(".counts")
+@plugin.priority('medium')
+@plugin.require_chanmsg
 def unocounts(bot, trigger):
     """
     Sends current UNO card counts to the channel, if a game is in progress.
@@ -977,9 +972,9 @@ def unocounts(bot, trigger):
     bot.memory['UnoBot'].send_counts(bot, trigger)
 
 
-@module.commands('unocolor', 'unocolour', 'unocolors', 'unocolours')
-@module.example(".unocolor off")
-@module.priority('low')
+@plugin.commands('unocolor', 'unocolour', 'unocolors', 'unocolours')
+@plugin.example(".unocolor off")
+@plugin.priority('low')
 def unocolor(bot, trigger):
     """
     Set colored cards on or off. Disabling color will present cards in an alternate format.
@@ -987,9 +982,9 @@ def unocolor(bot, trigger):
     bot.memory['UnoBot'].set_card_colors(bot, trigger)
 
 
-@module.commands('unotheme')
-@module.example(".unotheme dark")
-@module.priority('low')
+@plugin.commands('unotheme')
+@plugin.example(".unotheme dark")
+@plugin.priority('low')
 def unotheme(bot, trigger):
     """
     Sets your UNO card theme to have a dark/light background. Clear your theme setting with "default".
@@ -997,9 +992,9 @@ def unotheme(bot, trigger):
     UnoBot.set_card_theme(bot, trigger)
 
 
-@module.commands('unohelp')
-@module.example(".unohelp")
-@module.priority('low')
+@plugin.commands('unohelp')
+@plugin.example(".unohelp")
+@plugin.priority('low')
 def unohelp(bot, trigger):
     """
     Shows some basic help for UNO game-play.
@@ -1010,10 +1005,10 @@ def unohelp(bot, trigger):
         bot.notice(line.replace('%p', p), trigger.nick)
 
 
-@module.commands('unotop')
-@module.example(".unotop")
-@module.priority('low')
-@module.rate(900)
+@plugin.commands('unotop')
+@plugin.example(".unotop")
+@plugin.priority('low')
+@plugin.rate(900)
 def unotop(bot, trigger):
     """
     Shows the top 5 players by score. Unlike most UNO commands, can be sent in a PM.
@@ -1021,10 +1016,10 @@ def unotop(bot, trigger):
     bot.memory['UnoBot'].rankings(bot, trigger, YES)
 
 
-@module.commands('unorank')
-@module.example(".unorank")
-@module.example(".unorank UnoAddict")
-@module.priority('low')
+@plugin.commands('unorank')
+@plugin.example(".unorank")
+@plugin.example(".unorank UnoAddict")
+@plugin.priority('low')
 def unorank(bot, trigger):
     """
     Shows the ranking, by accumulated UNO points, of the calling player or the specified nick.
@@ -1032,9 +1027,9 @@ def unorank(bot, trigger):
     bot.memory['UnoBot'].rankings(bot, trigger, NO)
 
 
-@module.commands('unogames')
-@module.priority('high')
-@module.require_admin
+@plugin.commands('unogames')
+@plugin.priority('high')
+@plugin.require_admin
 def unogames(bot, trigger):
     chans = []
     active = 0
@@ -1058,9 +1053,9 @@ def unogames(bot, trigger):
         % (pending, g_pending, active, g_active, chanlist))
 
 
-@module.commands('unomove')
-@module.priority('high')
-@module.example('.unomove #anotherchannel')
+@plugin.commands('unomove')
+@plugin.priority('high')
+@plugin.example('.unomove #anotherchannel')
 def unomove(bot, trigger):
     """
     Lets the game owner or a bot admin move an UNO game from one channel to another,
@@ -1070,8 +1065,8 @@ def unomove(bot, trigger):
 
 
 # Track nick changes
-@module.event('NICK')
-@module.rule('.*')
-@module.priority('high')
+@plugin.event('NICK')
+@plugin.rule('.*')
+@plugin.priority('high')
 def uno_glue(bot, trigger):
     bot.memory['UnoBot'].nick_change(bot, trigger)
