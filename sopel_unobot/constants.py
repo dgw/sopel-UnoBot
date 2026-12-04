@@ -1,6 +1,12 @@
 """sopel-UnoBot constants"""
 from __future__ import annotations
 
+import threading
+
+
+# very bad smell: global lock constant
+# TODO: refactor this nonsense
+LOCK = threading.Lock()
 
 # Boolean constants
 YES = WIN = STOP = True
